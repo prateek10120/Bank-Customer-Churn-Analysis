@@ -1,0 +1,10 @@
+metric,value
+total_customers,10000
+retained,7963
+churned,2037
+overall_churn_rate,20.37%
+missing_values,0
+duplicate_rows,0
+duplicate_customer_ids,0
+zero_balance_customers,3617
+missing_geography,0

@@ -1,0 +1,4 @@
+Segment,Customers,Churned,Calculated_Rate_pct
+Geography = Germany,2509,814,32.44
+Activity = Inactive,4849,1302,26.85
+NumOfProducts = 1,5084,1409,27.71
