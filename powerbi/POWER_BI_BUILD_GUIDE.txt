@@ -1,0 +1,14 @@
+POWER BI DASHBOARD BUILD GUIDE
+1. Open Power BI Desktop -> Get Data -> Text/CSV -> select data/Churn_Modelling.csv.
+2. In Power Query, set correct data types. Keep Balance = 0 as a valid value. Replace blank Geography with "Unknown" only if blanks exist. Add Age Group:
+   if [Age] < 30 then "Under 30" else if [Age] < 40 then "30-39" else if [Age] < 50 then "40-49" else if [Age] < 60 then "50-59" else "60+"
+3. Create these measures (table name assumed Bank_Churn):
+Total Customers = COUNTROWS(Bank_Churn)
+Churned Customers = CALCULATE(COUNTROWS(Bank_Churn), Bank_Churn[Exited] = 1)
+Retained Customers = [Total Customers] - [Churned Customers]
+Churn Rate = DIVIDE([Churned Customers], [Total Customers], 0)
+4. Page 1 — Executive Overview: 4 KPI cards; donut (Exited); bar chart (Geography); slicers (Geography, Gender, Age Group, IsActiveMember).
+5. Page 2 — Customer Segments: churn rate by Age Group, NumOfProducts, Activity, Gender; add customer count tooltips.
+6. Page 3 — Data Quality: cards for zero balance count, missing Geography count, age outlier candidates; table with data-quality notes.
+7. Save as powerbi/Bank_Customer_Churn_Dashboard.pbix.
+NOTE: A PBIX must be created and saved in Power BI Desktop. This folder contains the build specification, not a fabricated PBIX.
