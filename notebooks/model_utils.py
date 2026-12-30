@@ -28,6 +28,11 @@ def build_classification_metrics(y_true, y_pred, y_probability, row_count, train
         "train_rows": int(train_count),
         "test_rows": int(len(y_true)),
         "positive_class": "Exited = 1",
+        "negative_class": "Exited = 0",
+        "class_distribution": {
+            "negative": int(sum(value == 0 for value in y_true)),
+            "positive": int(sum(value == 1 for value in y_true)),
+        },
         "roc_auc": float(roc_auc_score(y_true, probabilities)),
         "confusion_matrix": confusion_matrix(y_true, y_pred, labels=[0, 1]).tolist(),
         "classification_report": classification_report(
