@@ -1,0 +1,29 @@
+import pytest
+
+from notebooks.model_utils import build_classification_metrics
+
+
+def test_metrics_include_split_sizes_and_auc():
+    result = build_classification_metrics(
+        [0, 0, 1, 1], [0, 1, 1, 1], [0.1, 0.6, 0.7, 0.9], 20, 16
+    )
+    assert result["rows"] == 20
+    assert result["train_rows"] == 16
+    assert result["test_rows"] == 4
+    assert 0 <= result["roc_auc"] <= 1
+    assert "1" in result["classification_report"]
+
+
+def test_metrics_reject_mismatched_lengths():
+    with pytest.raises(ValueError, match="equal lengths"):
+        build_classification_metrics([0, 1], [0], [0.2, 0.8], 2, 1)
+
+
+def test_metrics_reject_empty_evaluation_data():
+    with pytest.raises(ValueError, match="cannot be empty"):
+        build_classification_metrics([], [], [], 0, 0)
+
+
+def test_metrics_reject_single_class_auc():
+    with pytest.raises(ValueError, match="both target classes"):
+        build_classification_metrics([0, 0], [0, 0], [0.1, 0.2], 2, 0)
