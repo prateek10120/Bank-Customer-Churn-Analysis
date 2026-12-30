@@ -24,7 +24,12 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder\ntry:\n    from model_utils import build_classification_metrics  # Direct script execution\nexcept ImportError:\n    from notebooks.model_utils import build_classification_metrics  # Test/package execution
+from sklearn.preprocessing import OneHotEncoder
+
+try:
+    from model_utils import build_classification_metrics  # Direct script execution
+except ImportError:
+    from notebooks.model_utils import build_classification_metrics  # Test/package execution
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
