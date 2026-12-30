@@ -1,7 +1,7 @@
 """Small, testable helpers for evaluating binary churn classifiers."""
 import math
 
-from sklearn.metrics import classification_report, roc_auc_score
+from sklearn.metrics import classification_report, confusion_matrix, roc_auc_score
 
 
 def build_classification_metrics(y_true, y_pred, y_probability, row_count, train_count):
@@ -29,6 +29,7 @@ def build_classification_metrics(y_true, y_pred, y_probability, row_count, train
         "test_rows": int(len(y_true)),
         "positive_class": "Exited = 1",
         "roc_auc": float(roc_auc_score(y_true, probabilities)),
+        "confusion_matrix": confusion_matrix(y_true, y_pred, labels=[0, 1]).tolist(),
         "classification_report": classification_report(
             y_true, y_pred, output_dict=True, zero_division=0
         ),
