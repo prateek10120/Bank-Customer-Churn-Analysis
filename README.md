@@ -18,7 +18,7 @@ The analysis script downloads the CSV into `data/` when it is not already presen
 Install dependencies:
 
 ```bash
-pip install pandas numpy matplotlib requests
+pip install -r requirements.txt
 ```
 
 Run:
@@ -29,11 +29,11 @@ python notebooks/analysis.py
 
 The script performs basic data-quality checks, creates segment summaries and saves charts and recalculated CSV files under `charts/` and `data/`.
 
-## Oracle SQL
+## Train the baseline model\n\nRun `python notebooks/model.py` to train a reproducible Random Forest baseline. The script writes held-out metrics to `data/model_metrics.json`, a serialized pipeline to `models/`, and evaluation plots to `charts/`. Review the metrics and model limitations before drawing conclusions.\n\n## Automated checks\n\nRun `pytest -q` and `python -m compileall -q notebooks tests` locally. GitHub Actions runs these checks on pushes and pull requests.\n\n## Oracle SQL
 Open `sql/oracle_analysis.sql`, create the table in Oracle SQL Developer, import the source CSV with matching columns, and run the queries.
 
 ## Repository structure
-- `notebooks/analysis.py` — reproducible exploratory analysis
+- `notebooks/analysis.py` — reproducible exploratory analysis\n- `notebooks/model.py` — train and evaluate the churn classification baseline\n- `notebooks/model_utils.py` — reusable, validated evaluation metrics\n- `tests/` — unit tests for evaluation helpers\n- `.github/workflows/python-checks.yml` — automated quality checks
 - `sql/oracle_analysis.sql` — Oracle SQL table and analysis queries
 - `charts/` — generated visualizations
 - `data/` — downloaded source dataset and generated summaries
