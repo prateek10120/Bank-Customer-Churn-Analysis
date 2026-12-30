@@ -27,3 +27,18 @@ def test_metrics_reject_empty_evaluation_data():
 def test_metrics_reject_single_class_auc():
     with pytest.raises(ValueError, match="both target classes"):
         build_classification_metrics([0, 0], [0, 0], [0.1, 0.2], 2, 0)
+
+
+def test_metrics_reject_invalid_split_sizes():
+    with pytest.raises(ValueError, match="Split sizes"):
+        build_classification_metrics([0, 1], [0, 1], [0.2, 0.8], 2, 2)
+
+
+def test_metrics_reject_non_binary_targets():
+    with pytest.raises(ValueError, match="binary labels"):
+        build_classification_metrics([0, 2], [0, 1], [0.2, 0.8], 2, 0)
+
+
+def test_metrics_reject_probabilities_outside_unit_interval():
+    with pytest.raises(ValueError, match="between 0 and 1"):
+        build_classification_metrics([0, 1], [0, 1], [0.2, 1.2], 2, 0)
