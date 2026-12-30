@@ -44,6 +44,9 @@ Open `sql/oracle_analysis.sql`, create the table in Oracle SQL Developer, import
 - `notebooks/analysis.py` — reproducible exploratory analysis
 - `notebooks/model.py` — train and evaluate the churn classification baseline
 - `notebooks/model_utils.py` — reusable, validated evaluation metrics
+- `notebooks/data_validation.py` — dataset schema and target checks
+- `notebooks/threshold_analysis.py` — threshold comparison utility
+- `tests/test_threshold_analysis.py` — threshold helper tests
 - `tests/` — unit tests for evaluation helpers
 - `.github/workflows/python-checks.yml` — automated quality checks
 - `sql/oracle_analysis.sql` — Oracle SQL table and analysis queries
