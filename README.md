@@ -1,35 +1,47 @@
 # Bank Customer Churn Analysis
+
 **Student:** Prateek Singh Rajput  
-**Roll No.:** 2500321530139  
 **Programme:** B.Tech CSE-AIML  
-**Project Topic:** 8 — Bank Customer Churn Analysis
+**Project:** Exploratory analysis of customer churn in a public banking dataset
+
+## Objective
+Explore customer attributes associated with account churn and prepare reproducible summaries that can support customer-retention decisions.
 
 ## Dataset
-Bank Customer Churn Modelling (`Churn_Modelling.csv`), a public 10,000-record dataset.
-Source mirror: https://github.com/pdt0208/Banking-Churn-Modelling/blob/main/Churn_Modelling.csv
-Raw download URL used by the analysis script:
-https://raw.githubusercontent.com/pdt0208/Banking-Churn-Modelling/main/Churn_Modelling.csv
+The project uses the public Bank Customer Churn Modelling dataset (10,000 records). The target column is `Exited` (1 = churned, 0 = retained).
 
-The CSV is downloaded by `notebooks/analysis.py` when first run. The target is `Exited` (1 = churned, 0 = retained).
+Source dataset: [Banking Churn Modelling](https://github.com/pdt0208/Banking-Churn-Modelling)
 
-## Run Python analysis
+The analysis script downloads the CSV into `data/` when it is not already present. Review the dataset source and terms before reuse.
+
+## Run the Python analysis
+Install dependencies:
+
 ```bash
 pip install pandas numpy matplotlib requests
+```
+
+Run:
+
+```bash
 python notebooks/analysis.py
 ```
-The script creates recalculated summary CSVs, manual validation for three segments, and PNG charts. Compare those outputs with the report before submission.
+
+The script performs basic data-quality checks, creates segment summaries and saves charts and recalculated CSV files under `charts/` and `data/`.
 
 ## Oracle SQL
-Open `sql/oracle_analysis.sql`. Create the table in Oracle SQL Developer, import the CSV with matching columns, then execute the queries. Save screenshots of successful execution for evidence.
+Open `sql/oracle_analysis.sql`, create the table in Oracle SQL Developer, import the source CSV with matching columns, and run the queries.
 
-## Power BI
-Follow `powerbi/POWER_BI_BUILD_GUIDE.txt` and save the completed `.pbix` file in the `powerbi/` folder.
+## Repository structure
+- `notebooks/analysis.py` — reproducible exploratory analysis
+- `sql/oracle_analysis.sql` — Oracle SQL table and analysis queries
+- `charts/` — generated visualizations
+- `data/` — downloaded source dataset and generated summaries
+- `Customer_Churn_Report.pdf` — project report
+- `powerbi/` — dashboard build materials
 
-## Current completion status
-- Report, Python script, SQL script, dashboard specification and README: included.
-- Dataset CSV: downloaded by the script when internet is available; not embedded in this archive.
-- Oracle execution evidence and PBIX: must be generated in Oracle SQL Developer and Power BI Desktop.
-- GitHub repository: not created automatically. Create a public repository and add its real URL to the report after upload.
+## Results and reproducibility
+Run the script against the source CSV to reproduce the metrics. Treat values in the report as provisional until they have been checked against the generated outputs. Oracle execution evidence and a Power BI `.pbix` file should only be described as completed after they have actually been created.
 
-## Results provenance
-The report's benchmark figures are from prior analytical summaries for the standard public dataset. Re-run the included script to independently recalculate all metrics from the CSV. Do not submit benchmark figures as verified execution results until the recalculated files match.
+## Limitations
+This is an exploratory educational project, not a production churn-prediction service. Segment associations do not establish causation, and the analysis does not guarantee that a retention intervention will reduce churn.
