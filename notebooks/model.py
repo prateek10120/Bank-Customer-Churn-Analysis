@@ -24,7 +24,7 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import OneHotEncoder\nfrom notebooks.model_utils import build_classification_metrics
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
@@ -90,36 +90,4 @@ pipeline.fit(X_train, y_train)
 predictions = pipeline.predict(X_test)
 probabilities = pipeline.predict_proba(X_test)[:, 1]
 
-metrics = {
-    "rows": int(len(df)),
-    "train_rows": int(len(X_train)),
-    "test_rows": int(len(X_test)),
-    "positive_class": "Exited = 1",
-    "roc_auc": float(roc_auc_score(y_test, probabilities)),
-    "classification_report": classification_report(
-        y_test, predictions, output_dict=True, zero_division=0
-    ),
-}
-
-with (DATA_DIR / "model_metrics.json").open("w", encoding="utf-8") as file:
-    json.dump(metrics, file, indent=2)
-
-joblib.dump(pipeline, MODEL_DIR / "churn_pipeline.joblib")
-
-matrix = confusion_matrix(y_test, predictions)
-ConfusionMatrixDisplay(matrix, display_labels=["Retained", "Churned"]).plot()
-plt.title("Customer churn — held-out confusion matrix")
-plt.tight_layout()
-plt.savefig(CHART_DIR / "model_confusion_matrix.png", dpi=180)
-plt.close()
-
-RocCurveDisplay.from_predictions(y_test, probabilities)
-plt.title("Customer churn — held-out ROC curve")
-plt.tight_layout()
-plt.savefig(CHART_DIR / "model_roc_curve.png", dpi=180)
-plt.close()
-
-print(f"Rows: {len(df)} | Train: {len(X_train)} | Test: {len(X_test)}")
-print(f"ROC-AUC: {metrics['roc_auc']:.4f}")
-print(classification_report(y_test, predictions, zero_division=0))
-print("Saved model, metrics JSON and evaluation charts.")
+metrics = build_classification_metrics(\n    y_test, predictions, probabilities, len(df), len(X_train)\n)
