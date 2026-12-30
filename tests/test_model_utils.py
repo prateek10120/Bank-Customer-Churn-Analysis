@@ -12,6 +12,7 @@ def test_metrics_include_split_sizes_and_auc():
     assert result["rows"] == 20
     assert result["train_rows"] == 16
     assert result["test_rows"] == 4
+    assert result["class_distribution"] == {"negative": 2, "positive": 2}
     assert 0 <= result["roc_auc"] <= 1
     assert "1" in result["classification_report"]
     assert result["confusion_matrix"] == [[1, 1], [0, 2]]
