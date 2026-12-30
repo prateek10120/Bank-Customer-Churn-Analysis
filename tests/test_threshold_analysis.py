@@ -26,3 +26,13 @@ def test_threshold_summary_rejects_single_class():
 def test_threshold_summary_rejects_invalid_threshold():
     with pytest.raises(ValueError, match="strictly between"):
         summarize_thresholds([0, 1], [0.1, 0.9], [1.0])
+
+def test_threshold_summary_rejects_probability_outside_range():
+    with pytest.raises(ValueError, match="between 0 and 1"):
+        summarize_thresholds([0, 1], [0.1, 1.2], [0.5])
+
+
+def test_threshold_summary_reports_zero_precision_without_positive_predictions():
+    result = summarize_thresholds([0, 1], [0.1, 0.2], [0.9])[0]
+    assert result["precision"] == 0.0
+    assert result["recall"] == 0.0
