@@ -25,6 +25,11 @@ try:
 except ImportError:
     from notebooks.model_utils import build_classification_metrics
 
+try:
+    from data_validation import validate_churn_frame
+except ImportError:
+    from notebooks.data_validation import validate_churn_frame
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR, CHART_DIR, MODEL_DIR = ROOT / "data", ROOT / "charts", ROOT / "models"
 for directory in (DATA_DIR, CHART_DIR, MODEL_DIR):
@@ -38,13 +43,7 @@ DATA_URL = (
 if not CSV_PATH.exists():
     pd.read_csv(DATA_URL).to_csv(CSV_PATH, index=False)
 
-df = pd.read_csv(CSV_PATH)
-if "Exited" not in df.columns:
-    raise ValueError("Expected target column 'Exited' in the dataset.")
-if df.empty:
-    raise ValueError("The churn dataset contains no rows.")
-if df["Exited"].isna().any() or not set(df["Exited"].unique()).issubset({0, 1}):
-    raise ValueError("Target column 'Exited' must contain only non-null 0/1 labels.")
+df = validate_churn_frame(pd.read_csv(CSV_PATH))
 
 X = df.drop(columns=["Exited", "RowNumber", "CustomerId", "Surname"], errors="ignore")
 y = df["Exited"].astype(int)
