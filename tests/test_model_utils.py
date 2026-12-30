@@ -14,6 +14,7 @@ def test_metrics_include_split_sizes_and_auc():
     assert result["test_rows"] == 4
     assert 0 <= result["roc_auc"] <= 1
     assert "1" in result["classification_report"]
+    assert result["confusion_matrix"] == [[1, 1], [0, 2]]
 
 
 def test_metrics_reject_mismatched_lengths():
@@ -60,3 +61,12 @@ def test_metrics_reject_non_binary_predictions():
 def test_metrics_reject_fractional_split_counts():
     with pytest.raises(ValueError, match="non-negative integers"):
         build_classification_metrics([0, 1], [0, 1], [0.2, 0.8], 2.5, 0)
+
+
+def test_confusion_matrix_keeps_both_class_axes_when_predictions_miss_a_class():
+    result = build_classification_metrics(
+        [0, 0, 1, 1], [0, 0, 0, 0], [0.1, 0.2, 0.3, 0.4], 8, 4
+    )
+    assert len(result["confusion_matrix"]) == 2
+    assert all(len(row) == 2 for row in result["confusion_matrix"])
+    assert result["confusion_matrix"] == [[2, 0], [2, 0]]
