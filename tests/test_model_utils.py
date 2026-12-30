@@ -1,3 +1,5 @@
+import math
+
 import pytest
 
 from notebooks.model_utils import build_classification_metrics
@@ -40,5 +42,21 @@ def test_metrics_reject_non_binary_targets():
 
 
 def test_metrics_reject_probabilities_outside_unit_interval():
-    with pytest.raises(ValueError, match="between 0 and 1"):
+    with pytest.raises(ValueError, match="finite values between 0 and 1"):
         build_classification_metrics([0, 1], [0, 1], [0.2, 1.2], 2, 0)
+
+
+@pytest.mark.parametrize("value", [math.nan, math.inf, -math.inf])
+def test_metrics_reject_non_finite_probabilities(value):
+    with pytest.raises(ValueError, match="finite values"):
+        build_classification_metrics([0, 1], [0, 1], [0.2, value], 2, 0)
+
+
+def test_metrics_reject_non_binary_predictions():
+    with pytest.raises(ValueError, match="Predictions"):
+        build_classification_metrics([0, 1], [0, 2], [0.2, 0.8], 2, 0)
+
+
+def test_metrics_reject_fractional_split_counts():
+    with pytest.raises(ValueError, match="non-negative integers"):
+        build_classification_metrics([0, 1], [0, 1], [0.2, 0.8], 2.5, 0)
